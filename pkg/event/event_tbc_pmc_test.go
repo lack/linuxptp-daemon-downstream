@@ -56,7 +56,9 @@ func TestTS2PHCFreerunCondition(t *testing.T) {
 		ProcessName: TS2PHCProcessName,
 		Details:     DDetails{{IFace: "ens0", State: PTP_FREERUN}},
 	}}
-	assert.True(t, e.freeRunCondition(testCfgName))
+	assert.False(t, e.freeRunCondition(testCfgName), "leading ts2phc FREERUN should be ignored")
+	e.data[testCfgName][0].Details[0].IFace = "ens1"
+	assert.True(t, e.freeRunCondition(testCfgName), "non-leading ts2phc FREERUN should trigger")
 	e.data[testCfgName][0].Details[0].State = PTP_LOCKED
 	assert.False(t, e.freeRunCondition(testCfgName))
 }
