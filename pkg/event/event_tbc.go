@@ -606,7 +606,7 @@ func (e *EventHandler) freeRunCondition(cfgName string) bool {
 				}
 			case TS2PHCProcessName:
 				for _, dd := range d.Details {
-					if dd.State == PTP_FREERUN {
+					if dd.State == PTP_FREERUN && dd.IFace != e.clkSyncState[cfgName].leadingIFace {
 						glog.Infof("free-run condition on ts2phc interface %s", dd.IFace)
 						return true
 					}
