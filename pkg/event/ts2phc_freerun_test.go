@@ -17,7 +17,9 @@ func TestTS2PHCFreerunCondition(t *testing.T) {
 		LeadingClockData: &LeadingClockParams{},
 	}
 	e.LeadingClockData.toFreeRunThreshold = 1000
-	assert.True(t, e.freeRunCondition(cfgName))
+	assert.False(t, e.freeRunCondition(cfgName), "leading ts2phc FREERUN should be ignored")
+	e.data[cfgName][0].Details[0].IFace = "ens1"
+	assert.True(t, e.freeRunCondition(cfgName), "non-leading ts2phc FREERUN should trigger")
 	e.data[cfgName][0].Details[0].State = PTP_LOCKED
 	assert.False(t, e.freeRunCondition(cfgName))
 }
